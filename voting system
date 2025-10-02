@@ -1,0 +1,74 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        StudentManager manager = new StudentManager();
+
+        while (true) {
+            System.out.println("\n==== Student Record Manager (DIV-22) ====");
+            System.out.println("1. Add Student");
+            System.out.println("2. Display All");
+            System.out.println("3. Search by Roll No");
+            System.out.println("4. Delete Student");
+            System.out.println("5. Sort by Marks");
+            System.out.println("6. Filter by Marks");
+            System.out.println("7. Total Students (Static Count)");
+            System.out.println("0. Exit");
+            System.out.print("Enter choice: ");
+            int choice = sc.nextInt();
+
+            try {
+                switch (choice) {
+                    case 1:
+                        System.out.print("Enter Roll No: ");
+                        int roll = sc.nextInt();
+                        sc.nextLine(); // consume newline
+                        System.out.print("Enter Name: ");
+                        String name = sc.nextLine();
+                        System.out.print("Enter Age: ");
+                        int age = sc.nextInt();
+                        System.out.print("Enter Marks: ");
+                        float marks = sc.nextFloat();
+                        Student s = new Student(roll, name, age, marks);
+                        manager.addStudent(s);
+                        break;
+                    case 2:
+                        manager.displayAll();
+                        break;
+                    case 3:
+                        System.out.print("Enter Roll No: ");
+                        int r = sc.nextInt();
+                        Student found = manager.searchByRoll(r);
+                        if (found != null) found.display();
+                        else System.out.println("Not found.");
+                        break;
+                    case 4:
+                        System.out.print("Enter Roll No: ");
+                        int del = sc.nextInt();
+                        manager.deleteStudent(del);
+                        break;
+                    case 5:
+                        manager.sortByMarks();
+                        break;
+                    case 6:
+                        System.out.print("Enter mark threshold: ");
+                        float t = sc.nextFloat();
+                        manager.filterByMarks(t);
+                        break;
+                    case 7:
+                        System.out.println("Total students created: " + Student.count);
+                        break;
+                    case 0:
+                        System.out.println("Exiting...");
+                        System.exit(0);
+                    default:
+                        System.out.println("Invalid choice.");
+                }
+            } catch (Exception e) {
+                System.out.println("Error: " + e.getMessage());
+                sc.nextLine(); // clear buffer
+            }
+        }
+    }
+}
